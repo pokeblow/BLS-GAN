@@ -29,8 +29,11 @@ Additionally, pre-training with synthetic images was implemented to enhance the 
 
 ## Inference Steps
 1. **Model Setup**
-   - Download the pre-trained model from https://drive.google.com/drive/folders/1bK1IMLDgmJrx0TU_YhO9qwZwC2P1v8xe?usp=drive_link
-   - Place the model file in the designated folder `/parameters/main_train`.
+   - Pre-trained model files are provided in `/parameters/main_train` via Git LFS.
+   - If the model files are not downloaded automatically after cloning, install Git LFS and run:
+     ```bash
+     git lfs pull
+     ```
 
 2. **Run Inference**
    - Perform inference on test data in `/predict/fake_image.ipynb` for fake overlap (Synthetic Images) images.
