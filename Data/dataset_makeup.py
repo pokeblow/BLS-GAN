@@ -15,6 +15,11 @@ from pycocotools.coco import COCO
 import pandas as pd
 import argparse
 
+if __package__:
+    from .dr_pairs import write_dr_pairs
+else:
+    from dr_pairs import write_dr_pairs
+
 ROOT_PATH = os.getcwd()
 
 
@@ -77,49 +82,8 @@ def makeup_data(cross_list, file_path, cross, trainortest=''):
     with open(save_path, 'w', encoding='utf-8') as json_file:
         json.dump(file_list_nonoverlap, json_file, ensure_ascii=False, indent=4)
 
-    json_list = []
-    for joint in cross_list:
-        phase_list_org = os.listdir(root_path + '/' + joint)
-        phase_list_check = [file for file in phase_list_org if '.bmp' not in file]
-        phase_list = []
-        for phase in phase_list_check:
-            if phase[:-4] + '_mask_upper.bmp' in phase_list_org:
-                if phase[:-4] + '_mask_lower.bmp' in phase_list_org:
-                    phase_list.append(phase)
-                else:
-                    print(phase)
-            else:
-                print(phase)
-        row_list = {'joint_name': '', 'moving': '', 'moving_upper': '', 'moving_lower': '',
-                    'fixed': '', 'fixed_upper': '', 'fixed_lower': ''}
-        if len(phase_list) > 1:
-            for phase_i in range(len(phase_list)):
-                for phase_j in range(len(phase_list)):
-                    if phase_i != phase_j:
-                        print(phase_i, phase_j)
-                        root_image_path = '{}/{}'.format(root_path, joint)
-
-                        source_file = '{}/{}.jpg'.format(root_image_path, phase_list[phase_i][:-4])
-                        print(source_file)
-
-                        row_list['joint_name'] = joint
-                        row_list['moving'] = source_file
-                        row_list['moving_upper'] = '{}/{}_mask_upper.bmp'.format(root_image_path,
-                                                                                 phase_list[phase_i][:-4])
-                        row_list['moving_lower'] = '{}/{}_mask_lower.bmp'.format(root_image_path,
-                                                                                 phase_list[phase_i][:-4])
-
-                        source_file = '{}/{}.jpg'.format(root_image_path, phase_list[phase_j][:-4])
-                        row_list['fixed'] = source_file
-                        row_list['fixed_upper'] = '{}/{}_mask_upper.bmp'.format(root_image_path,
-                                                                                phase_list[phase_j][:-4])
-                        row_list['fixed_lower'] = '{}/{}_mask_lower.bmp'.format(root_image_path,
-                                                                                phase_list[phase_j][:-4])
-                        json_list.append(row_list)
-
     save_path = '{}/DR_{}_{}'.format(file_path, cross, trainortest)
-    with open(save_path, 'w', encoding='utf-8') as json_file:
-        json.dump(json_list, json_file, ensure_ascii=False, indent=4)
+    write_dr_pairs(file_list, save_path)
 
 
 if __name__ == "__main__":
