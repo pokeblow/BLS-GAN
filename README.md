@@ -24,9 +24,10 @@ Additionally, pre-training with synthetic images was implemented to enhance the 
    - The images, masks, and split files are in [Data/](Data/). Each entry in `LS_K1_all_train` or `LS_K1_all_test` describes one phase of a joint.
    - For [downstream registration](train/train_downstream.ipynb), `Data/DR_K1_train` contains 3,024 pairs and `Data/DR_K1_test` contains 992 pairs. Each pair uses two different phases of the same joint in the same split. Image and mask paths are relative to `Data/Dataset_cases_anonymization/`.
    - Each ordered pair (`moving`, `fixed`) appears once, so phases A and B yield both (A, B) and (B, A). Each phase keeps its own upper and lower masks. A joint with `n` phases contributes `n × (n − 1)` pairs. A single phase yields no pairs.
-   - Earlier versions of the DR files repeated the last pair for each joint. To rebuild both files from the existing K1 splits without reshuffling joints, run this command from the repository root.
+   - [Data/dataset_makeup.py](Data/dataset_makeup.py) generates LS and DR files together when creating new folds from `Dataset_cases/`.
+   - Earlier versions of the DR files repeated the last pair for each joint. To rebuild only the two DR files from the existing K1 splits without reshuffling joints, run this command from the repository root.
      ```bash
-     python3 Data/dr_pairs.py
+     python3 Data/dataset_makeup.py --dr-only
      ```
 
 3. **Model Training**
